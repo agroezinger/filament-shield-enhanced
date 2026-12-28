@@ -4,6 +4,16 @@ All notable changes to `filament-shield-enhanced` will be documented in this fil
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-28
+
+Re-release of 0.4.1: the GitHub release for 0.4.1 was published with the 0.4.0 version by mistake. No code changes since 0.4.1.
+
+### Added
+- CI: the test suite runs on PHP 8.3, 8.4 and 8.5.
+
+### Changed
+- README: announces 1.0.0 as the next release, with PHP 8.3 as minimum.
+
 ## [0.4.1] - 2026-12-28
 
 ### Fixed
