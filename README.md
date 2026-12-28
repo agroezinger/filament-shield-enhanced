@@ -55,6 +55,7 @@ A standalone addon for [bezhansalleh/filament-shield](https://github.com/bezhanS
 | **`EnhancedResourcePermissionsForm`** | Form builder helper for the published RoleResource — one Section per Resource, combining the standard CRUD permissions with any fine-grained actions from `getShieldResourcePermissions()` in the same checkbox list.           |
 | **`EnhancedComponentPermissionsForm`**| Form builder helper for the published RoleResource — renders each enhanced component as a separate Section with individual checkboxes.          |
 | **`getShieldPermissionDescriptions()`** | Optional hook on Resources/Pages (with or without fine-grained actions) to attach a help text under *any* individual permission checkbox — standard CRUD included. Use it where the checkbox's real-world effect deviates from what its label implies. |
+| **`getShieldVisiblePermissions()`** | Optional hook on Resources to show only the permissions that actually do something for that resource (e.g. hide Restore/Replicate/Reorder where nothing uses them). Display-only — read the caveat in [Showing only the permissions that matter](#showing-only-the-permissions-that-matter) before using it. |
 | **`NavigationGroupResolver`**         | Resolves a Resource's/Page's navigation group to a display string, and the panel's own `->navigationGroups()` order — the building block behind grouping the RoleResource UI the same way the sidebar is grouped. |
 | **`discoverResources()` / `discoverPages()`** | Public on `EnhancedResourcePermissionsForm` / `EnhancedPagePermissionsForm` — return every Resource/Page's merged permission options, descriptions, navigation group and sort as plain data, for building a custom RoleResource layout (see [§8c](#8c--optional-group-everything-by-navigation-in-one-unified-tab-bar)). |
 | **Three-part page key convention**    | `{Prefix}{sep}{Action}{sep}{Subject}` (e.g. `Page:EditSettings:SettingsPage`) — fully respects filament-shield's `separator` and `case` config. |
@@ -313,6 +314,37 @@ class SquadResource extends Resource
 ```
 
 The description renders directly under the matching checkbox in the RoleResource UI, regardless of whether that checkbox came from Shield's own CRUD policy methods or from `getShieldResourcePermissions()`/`getShieldPagePermissions()`.
+
+### Showing only the permissions that matter
+
+Shield generates the same standard set for every resource (View, View Any, Create, Update, Delete, Delete Any, Restore, Restore Any, Force Delete, Force Delete Any, Replicate, Reorder). For a resource where most of them have no effect — no create page, no soft deletes, no sorting — those checkboxes suggest an ability that doesn't exist. Shield's own `resources.manage` config can't shrink that list while `policies.merge` is `true`.
+
+Declare `getShieldVisiblePermissions()` on the Resource to list the permission keys the RoleResource UI should show. Everything else is hidden for that resource; resources without the method are unaffected.
+
+```php
+class MemberRequestResource extends Resource
+{
+    public static function getShieldVisiblePermissions(): array
+    {
+        return ['ViewAny:MemberRequest', 'View:MemberRequest', 'Update:MemberRequest'];
+    }
+
+    // Recommended alongside: say what each remaining checkbox really allows.
+    public static function getShieldPermissionDescriptions(): array
+    {
+        return [
+            'View:MemberRequest'   => 'Open and read requests. Deciding requires Update.',
+            'Update:MemberRequest' => 'Reply to, approve, reject and close requests.',
+        ];
+    }
+}
+```
+
+Keys are full permission names (`{Action}{sep}{ModelBasename}`, respecting your `separator`/`case` config) and may include fine-grained actions from `getShieldResourcePermissions()`. If none of the listed keys exists, the resource disappears from the RoleResource UI entirely.
+
+> [!WARNING]
+> **This only hides checkboxes — it does not revoke or protect permissions.** The RoleResource saves a role by syncing exactly the checked boxes (`syncPermissions()`), so a hidden permission that a role already holds is **removed the next time that role is saved**, without any notice. Only hide permissions that have no effect in your app (check the resource's policy, pages and actions first). A hidden permission that is still checked by `can()` somewhere will silently disappear from roles over time.
+
 
 ---
 

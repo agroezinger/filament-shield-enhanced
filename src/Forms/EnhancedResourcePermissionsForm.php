@@ -183,6 +183,13 @@ class EnhancedResourcePermissionsForm
                     }
                 }
 
+                // Optional: only show the permissions that actually mean something for this
+                // resource (e.g. no Restore/Replicate/Reorder where nothing uses them). Shield's
+                // resources.manage cannot shrink the list while policies.merge is true.
+                if (method_exists($resourceClass, 'getShieldVisiblePermissions')) {
+                    $options = array_intersect_key($options, array_flip($resourceClass::getShieldVisiblePermissions()));
+                }
+
                 if (method_exists($resourceClass, 'getShieldPermissionDescriptions')) {
                     foreach ($resourceClass::getShieldPermissionDescriptions() as $key => $description) {
                         if (filled($description)) {

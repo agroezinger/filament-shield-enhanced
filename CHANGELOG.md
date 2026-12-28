@@ -4,6 +4,16 @@ All notable changes to `filament-shield-enhanced` will be documented in this fil
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-28
+
+### Added
+- **`getShieldVisiblePermissions()`**: optional hook on Resources that limits the checkboxes `EnhancedResourcePermissionsForm` (and `discoverResources()`) shows for that resource to the listed permission keys. Use it to hide standard Shield permissions that have no effect for a resource (Restore, Replicate, Reorder, …) — Shield's own `resources.manage` can't shrink the list while `policies.merge` is `true`. Opt-in: resources without the method behave exactly as before. **Display-only:** a hidden permission a role already holds is removed when that role is next saved, because the RoleResource syncs the checked boxes. See README "Showing only the permissions that matter".
+
+## [0.3.1] - 2026-09-09
+
+### Fixed
+- **Default `ui.labels` were German**: the package config shipped German default labels (copied from an app config) for an English-language package. They are now English and describe what each category lets you do (`Management Areas`, `Function Pages`, `Dashboard Widgets`, `Other Permissions`, `Miscellaneous`) instead of repeating Filament terms.
+
 ## [0.3.0] - 2026-09-09
 
 ### Added
