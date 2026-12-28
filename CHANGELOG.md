@@ -4,6 +4,11 @@ All notable changes to `filament-shield-enhanced` will be documented in this fil
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-28
+
+### Fixed
+- **Catch-all tab label was hardcoded as "Sonstige"**: `EnhancedPagePermissionsForm::make()` and `EnhancedResourcePermissionsForm::make()` now use `ui.labels.misc_group` (default `Miscellaneous`) for Pages/Resources without a navigation group, routed through `__()` so it can be translated via `lang/{locale}.json`. Apps that relied on the German label need to set `misc_group` or add a translation.
+
 ## [0.4.0] - 2026-12-28
 
 ### Added

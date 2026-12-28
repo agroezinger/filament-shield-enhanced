@@ -92,8 +92,8 @@ class EnhancedResourcePermissionsForm
                     ->map(fn (array $resource) => static::buildSection($resource))
                     ->all();
 
-                return Tab::make(Str::slug($label !== '' ? $label : 'sonstige'))
-                    ->label($label !== '' ? $label : 'Sonstige')
+                return Tab::make($label !== '' ? Str::slug($label) : 'misc')
+                    ->label($label !== '' ? $label : NavigationGroupResolver::miscLabel())
                     ->badge($group->count())
                     ->schema([
                         Grid::make($gridColumns)->schema($sections),

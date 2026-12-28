@@ -110,6 +110,10 @@ return [
         | it lets someone DO rather than by the underlying Filament concept.
         | Override per app to match your own terminology.
         |
+        | 'misc_group' is also the label of the catch-all tab that make() shows
+        | for entries without a navigation group. It is passed through __(), so
+        | it can be translated via lang/{locale}.json.
+        |
         */
 
         'labels' => [

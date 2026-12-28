@@ -472,7 +472,7 @@ public static function getShieldFormComponents(): \Filament\Schemas\Components\C
 }
 ```
 
-Each `make()` output is already grouped into sub-tabs by navigation group internally, always in the panel's own `->navigationGroups()` order — Resources/Pages without a `$navigationGroup` fall into a "Sonstige" bucket. Widgets and Custom Permissions have no navigation group at all, so they stay on Shield's own standard tabs.
+Each `make()` output is already grouped into sub-tabs by navigation group internally, always in the panel's own `->navigationGroups()` order — Resources/Pages without a `$navigationGroup` fall into a catch-all tab labelled by `ui.labels.misc_group` (default `Miscellaneous`, translatable, see [Localization](#localization)). Widgets and Custom Permissions have no navigation group at all, so they stay on Shield's own standard tabs.
 
 #### 8b — EditRole: add the pre-fill trait
 
@@ -536,7 +536,7 @@ public static function getShieldFormComponents(): \Filament\Schemas\Components\C
             ? $label
             : (array_search($label, $groupOrder, true) === false ? count($groupOrder) : array_search($label, $groupOrder, true)))
         ->map(fn (Collection $g, string $label) => Tab::make(Str::slug($label ?: 'misc'))
-            ->label($label ?: config('filament-shield-enhanced.ui.labels.misc_group', 'Miscellaneous'))
+            ->label($label ?: NavigationGroupResolver::miscLabel())
             ->badge($g->count())
             ->schema(static::buildCategorySchema($g)))
         ->values()
@@ -586,7 +586,7 @@ protected static function buildCategorySchema(Collection $entries): array
 }
 ```
 
-This full pattern — including the "Sonstige" catch-all tab for ungrouped Resources/Pages plus Widgets/Custom Permissions, and the `ui.group_by_navigation` on/off switch — is what ClubManager's own `RoleResource` implements; treat the sketch above as a starting point, not a drop-in.
+This full pattern — including the catch-all tab for ungrouped Resources/Pages plus Widgets/Custom Permissions, and the `ui.group_by_navigation` on/off switch — is what ClubManager's own `RoleResource` implements; treat the sketch above as a starting point, not a drop-in.
 
 ---
 
@@ -653,7 +653,15 @@ return [
 
 ## Localization
 
-Section titles come from each Resource's/Page's own `getModelLabel()` / navigation label — if your app already localizes those, they localize here too. Everything **this addon itself** adds — permission labels/descriptions passed to `getShieldResourcePermissions()` / `getShieldPagePermissions()` / `getShieldPermissionDescriptions()`, and the `ui.labels.*` config values from §8c — are plain strings, not routed through `__()`. If your app supports multiple locales, wrap them yourself (`__('permissions.squad_view_hint')` instead of a literal string) — this addon won't do it for you. Shield's own standard CRUD labels (`View`, `Create`, `Update`, …) and RoleResource chrome (`Save changes`, `Select All`, …) already come from filament-shield's own translated lang files independently of this addon.
+Section titles come from each Resource's/Page's own `getModelLabel()` / navigation label — if your app already localizes those, they localize here too. Permission labels/descriptions passed to `getShieldResourcePermissions()` / `getShieldPagePermissions()` / `getShieldPermissionDescriptions()` and the catch-all tab label (`ui.labels.misc_group`) are routed through `__()`, with the literal string as the translation key. Add a matching entry to your app's `lang/{locale}.json` to translate them:
+
+```json
+{
+    "Miscellaneous": "Sonstiges"
+}
+```
+
+If you only need one fixed label, set `ui.labels.misc_group` in the published config instead. The other `ui.labels.*` values are only read by your own grouped layout (§8c), so wrap them in `__()` there if you need them translated. Shield's own standard CRUD labels (`View`, `Create`, `Update`, …) and RoleResource chrome (`Save changes`, `Select All`, …) already come from filament-shield's own translated lang files independently of this addon.
 
 ---
 

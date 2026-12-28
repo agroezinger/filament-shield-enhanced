@@ -66,4 +66,14 @@ class NavigationGroupResolver
             ->values()
             ->all();
     }
+
+    /**
+     * Label of the catch-all tab for entries without a navigation group. The
+     * configured string is also the translation key, so it can be localized
+     * via the consuming app's lang/{locale}.json.
+     */
+    public static function miscLabel(): string
+    {
+        return __(config('filament-shield-enhanced.ui.labels.misc_group') ?: 'Miscellaneous');
+    }
 }
