@@ -5,6 +5,9 @@
 > [!WARNING]
 > **Testing Phase:** Versions `0.*.*` are currently in the testing phase. At present, there are no known bugs.
 
+> [!IMPORTANT]
+> **Next release: 1.0.0.** The next version will be the first stable release and will raise the minimum PHP version from 8.2 to **8.3**. See [Requirements](#requirements).
+
 A standalone addon for [bezhansalleh/filament-shield](https://github.com/bezhanSalleh/filament-shield) that adds **fine-grained page, resource and component permissions** and a **structured Role Resource UI** — without forking or replacing the original package.
 
 > **Why this exists.**  
@@ -73,6 +76,9 @@ A standalone addon for [bezhansalleh/filament-shield](https://github.com/bezhanS
 | Laravel                      | ^11.0 \| ^12.0 \| ^13.0 |
 | Filament                     | ^4.0 \| ^5.0            |
 | bezhansalleh/filament-shield | ^4.0                    |
+
+> [!NOTE]
+> **PHP 8.2 support ends with 1.0.0**, which will require PHP 8.3 or newer. The `0.4.x` releases still allow PHP 8.2, but current Filament dependencies already need PHP 8.3, so a fresh install on 8.2 may fail. The test suite runs on PHP 8.3, 8.4 and 8.5. A `^0.4` constraint does not pull in 1.0.0 automatically, so change it to `^1.0` when you are ready to upgrade.
 
 ---
 
