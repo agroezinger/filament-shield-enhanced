@@ -5,8 +5,10 @@ namespace Agroezinger\FilamentShieldEnhanced;
 use Agroezinger\FilamentShieldEnhanced\Commands\ShieldGenerateEnhancedComponents;
 use Agroezinger\FilamentShieldEnhanced\Commands\ShieldGenerateEnhancedPages;
 use Agroezinger\FilamentShieldEnhanced\Commands\ShieldGenerateEnhancedResources;
+use Agroezinger\FilamentShieldEnhanced\Support\EnhancedFilamentShield;
 use Agroezinger\FilamentShieldEnhanced\Support\PagePermissionKeyBuilder;
 use BezhanSalleh\FilamentShield\Facades\FilamentShield;
+use BezhanSalleh\FilamentShield\FilamentShield as BaseFilamentShield;
 use Filament\Pages\BasePage;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
@@ -24,6 +26,18 @@ class FilamentShieldEnhancedServiceProvider extends PackageServiceProvider
                 ShieldGenerateEnhancedResources::class,
                 ShieldGenerateEnhancedComponents::class,
             ]);
+    }
+
+    public function packageRegistered(): void
+    {
+        // extend() instead of a new binding: it applies whichever of the two
+        // service providers registers first. An app's own subclass is left alone.
+        $this->app->extend(
+            'filament-shield',
+            fn (BaseFilamentShield $shield): BaseFilamentShield => $shield::class === BaseFilamentShield::class
+                ? new EnhancedFilamentShield
+                : $shield,
+        );
     }
 
     public function packageBooted(): void

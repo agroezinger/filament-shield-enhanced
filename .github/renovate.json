@@ -8,6 +8,11 @@
     {
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
+    },
+    {
+      "description": "Upper limit on purpose: check compatibility by hand before raising it",
+      "matchPackageNames": ["bezhansalleh/filament-shield"],
+      "automerge": false
     }
   ]
 }

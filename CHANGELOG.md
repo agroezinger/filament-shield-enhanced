@@ -4,6 +4,17 @@ All notable changes to `filament-shield-enhanced` will be documented in this fil
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-29
+
+### Fixed
+- **Compatibility with filament-shield 4.4**: Shield's role pages now only save permissions listed by `FilamentShield::getEntitiesPermissionsFor()`, which didn't know the fine-grained page, resource and component permissions. In a RoleResource published with Shield 4.4, checking them had no effect and they could not be revoked. They are now part of that list. Role pages published with an earlier Shield version were not affected.
+
+### Changed
+- **The super-admin bypass is bound to the guard**: `HasPageShield`, `HasResourceShield` and `HasComponentShield` accepted a `super_admin` role of any guard. The role now has to belong to the guard the user's permissions are checked under, the same rule filament-shield applies since 4.4. With Shield 4.2/4.3 its Gate check still accepts any guard, so the result there does not change while `super_admin.define_via_gate` is on.
+- **`bezhansalleh/filament-shield` is limited to `>=4.2.0 <=4.4.0`** (was `^4.2|^4.3`). Newer Shield versions are allowed only after a compatibility check, through a new release of this package.
+- Renovate no longer merges filament-shield updates automatically.
+- CI: the test suite also runs against filament-shield 4.2.0, 4.3.1 and 4.4.0.
+
 ## [0.4.2] - 2026-12-28
 
 Re-release of 0.4.1: the GitHub release for 0.4.1 was published with the 0.4.0 version by mistake. No code changes since 0.4.1.

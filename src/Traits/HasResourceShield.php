@@ -3,6 +3,7 @@
 namespace Agroezinger\FilamentShieldEnhanced\Traits;
 
 use Agroezinger\FilamentShieldEnhanced\Support\ResourcePermissionKeyBuilder;
+use Agroezinger\FilamentShieldEnhanced\Support\SuperAdmin;
 use Illuminate\Support\Facades\Auth;
 
 /**
@@ -89,9 +90,7 @@ trait HasResourceShield
         }
 
         // Super-admin bypass.
-        if (method_exists($user, 'hasRole')
-            && $user->hasRole(config('filament-shield.super_admin.name', 'super_admin'))
-        ) {
+        if (SuperAdmin::check($user)) {
             return true;
         }
 
