@@ -75,7 +75,7 @@ A standalone addon for [bezhansalleh/filament-shield](https://github.com/bezhanS
 | PHP                          | ^8.2                    |
 | Laravel                      | ^11.0 \| ^12.0 \| ^13.0 |
 | Filament                     | ^4.0 \| ^5.0            |
-| bezhansalleh/filament-shield | 4.2.0 up to 4.4.0       |
+| bezhansalleh/filament-shield | 4.2.0 up to 4.4.1       |
 
 > [!NOTE]
 > **Newer filament-shield versions are blocked on purpose.** The addon hooks into Shield internals that can change in any release, so each new Shield version is checked first and then allowed by a new release of this package.

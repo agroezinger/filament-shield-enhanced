@@ -4,6 +4,11 @@ All notable changes to `filament-shield-enhanced` will be documented in this fil
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-29
+
+### Changed
+- **filament-shield 4.4.1 is allowed** (`>=4.2.0 <=4.4.1`). Checked against 4.4.1, no code changes needed. Shield 4.4.1 limits its role resource to the guards the panel manages. If you published the RoleResource, that fix does not reach your copy: add the guard condition to its `getEloquentQuery()` or publish it again.
+
 ## [0.5.0] - 2026-12-29
 
 ### Fixed

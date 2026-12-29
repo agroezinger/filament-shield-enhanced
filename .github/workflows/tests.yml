@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         php: ["8.3", "8.4", "8.5"]
-        shield: ["4.2.0", "4.3.1", "4.4.0"]
+        shield: ["4.2.0", "4.3.1", "4.4.0", "4.4.1"]
 
     steps:
       # Code auschecken (mit deinem eingefügten Hash)
