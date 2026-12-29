@@ -6,19 +6,19 @@ All notable changes to `filament-shield-enhanced` will be documented in this fil
 
 ## [0.5.1] - 2026-12-29
 
-### Changed
-- **filament-shield 4.4.1 is allowed** (`>=4.2.0 <=4.4.1`). Checked against 4.4.1, no code changes needed. Shield 4.4.1 limits its role resource to the guards the panel manages. If you published the RoleResource, that fix does not reach your copy: add the guard condition to its `getEloquentQuery()` or publish it again.
-
-## [0.5.0] - 2026-12-29
+Replaces 0.5.0, which was withdrawn.
 
 ### Fixed
 - **Compatibility with filament-shield 4.4**: Shield's role pages now only save permissions listed by `FilamentShield::getEntitiesPermissionsFor()`, which didn't know the fine-grained page, resource and component permissions. In a RoleResource published with Shield 4.4, checking them had no effect and they could not be revoked. They are now part of that list. Role pages published with an earlier Shield version were not affected.
 
 ### Changed
 - **The super-admin bypass is bound to the guard**: `HasPageShield`, `HasResourceShield` and `HasComponentShield` accepted a `super_admin` role of any guard. The role now has to belong to the guard the user's permissions are checked under, the same rule filament-shield applies since 4.4. With Shield 4.2/4.3 its Gate check still accepts any guard, so the result there does not change while `super_admin.define_via_gate` is on.
-- **`bezhansalleh/filament-shield` is limited to `>=4.2.0 <=4.4.0`** (was `^4.2|^4.3`). Newer Shield versions are allowed only after a compatibility check, through a new release of this package.
+- **`bezhansalleh/filament-shield` is limited to `>=4.2.0 <=4.4.1`** (was `^4.2|^4.3`). Newer Shield versions are allowed only after a compatibility check, through a new release of this package.
 - Renovate no longer merges filament-shield updates automatically.
-- CI: the test suite also runs against filament-shield 4.2.0, 4.3.1 and 4.4.0.
+- CI: the test suite also runs against filament-shield 4.2.0, 4.3.1, 4.4.0 and 4.4.1.
+
+### Notes
+- Shield 4.4.1 limits its role resource to the guards the panel manages. If you published the RoleResource, that fix does not reach your copy: add the guard condition to its `getEloquentQuery()` or publish it again.
 
 ## [0.4.2] - 2026-12-28
 
