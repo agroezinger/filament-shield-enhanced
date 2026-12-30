@@ -4,11 +4,13 @@ All notable changes to `filament-shield-enhanced` will be documented in this fil
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-31
+
 ### Fixed
-- Role form: a generated heading such as "Page permissions club settings" appeared above every checkbox list. The section title is now the list's label and is hidden visually by default.
+- **Generated headings in the role form**: a heading derived from the field name, such as "Page permissions club settings", appeared above every checkbox list of `EnhancedPagePermissionsForm`, `EnhancedResourcePermissionsForm` and `EnhancedComponentPermissionsForm`. The section title is now the list's label and is hidden visually by default; screen readers still announce it.
 
 ### Added
-- Config option `ui.show_checkbox_list_labels` (default `false`) shows that label above the checkbox lists. Published config files without the key keep it hidden.
+- Config option `ui.show_checkbox_list_labels` (default `false`): set it to `true` to show the section title above each checkbox list. Published config files without the key keep it hidden.
 
 ## [0.5.1] - 2026-12-29
 
