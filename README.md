@@ -633,6 +633,10 @@ return [
             'sm'      => 2,
         ],
 
+        // true: repeat the section title as a visible label above each
+        // checkbox list. false: the label is for screen readers only.
+        'show_checkbox_list_labels' => false,
+
         // None of the three keys below are read by make() itself — make()
         // always groups by navigation order and always calls things
         // "Resources"/"Pages". They exist purely as a shared config contract

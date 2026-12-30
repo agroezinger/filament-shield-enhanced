@@ -126,7 +126,9 @@ class EnhancedResourcePermissionsForm
         ]);
 
         $checkboxList = CheckboxList::make(static::fieldName($resourceClass))
-            ->label('')
+            // An empty label counts as "not set": Filament would show one derived from the field name
+            ->label(static::resolveSectionTitle($resourceClass))
+            ->hiddenLabel(! config('filament-shield-enhanced.ui.show_checkbox_list_labels', false))
             ->options($options)
             ->columns($checkboxListColumns)
             ->gridDirection('row')

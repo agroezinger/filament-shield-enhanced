@@ -98,7 +98,9 @@ class EnhancedComponentPermissionsForm
         ]);
 
         $checkboxList = CheckboxList::make('component_permissions_'.Str::snake(class_basename($componentClass)))
-            ->label('')
+            // An empty label counts as "not set": Filament would show one derived from the field name
+            ->label($title)
+            ->hiddenLabel(! config('filament-shield-enhanced.ui.show_checkbox_list_labels', false))
             ->options($options)
             ->columns($checkboxListColumns)
             ->gridDirection('row')

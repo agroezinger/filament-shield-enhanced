@@ -72,6 +72,19 @@ return [
 
         /*
         |----------------------------------------------------------------------
+        | Checkbox list labels
+        |----------------------------------------------------------------------
+        |
+        | When true, the section title is repeated as a visible label above
+        | the checkbox list inside each section. When false, that label is
+        | available to screen readers only.
+        |
+        */
+
+        'show_checkbox_list_labels' => false,
+
+        /*
+        |----------------------------------------------------------------------
         | Group permissions by navigation group
         |----------------------------------------------------------------------
         |
